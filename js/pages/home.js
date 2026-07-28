@@ -11,7 +11,7 @@ window.TEPages.home = {
           <div style="position:absolute;bottom:10%;left:5%;font-size:80px;opacity:0.04;pointer-events:none;">🌊</div>
           <span class="badge badge-accent" style="margin-bottom:8px;width:fit-content">🌴 Guía turística oficial</span>
           <h1 class="hero-title">
-            <span style="background:linear-gradient(135deg,#0ea5e9,#06b6d4,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent">
+            <span style="background:linear-gradient(135deg,#0ea5e9,#06b6d4,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent">
               Descubre Tenerife
             </span><br>
             como un local

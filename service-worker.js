@@ -1,4 +1,4 @@
-const CACHE = 'tenerife-v1';
+const CACHE = 'tenerife-v2';
 const ASSETS = [
   './index.html',
   './css/styles.css',

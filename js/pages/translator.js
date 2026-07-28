@@ -128,9 +128,14 @@ window.TEPages.translator = {
       if (!q) { quickResult.textContent = 'Escribe algo para traducir...'; return; }
       // Search all phrases
       for (const cat of Object.values(t.phrases)) {
-        const found = cat.find(p => p[qf]?.toLowerCase().includes(q));
+        const found = cat.find(p => {
+          const sourceText = p[qf];
+          return sourceText && typeof sourceText === 'string' && sourceText.toLowerCase().includes(q);
+        });
         if (found) {
-          quickResult.innerHTML = `<strong>${found[qf]}</strong> → <span style="color:var(--accent)">${found[qt]}</span>`;
+          const sourceText = found[qf] || '';
+          const targetText = found[qt] || '';
+          quickResult.innerHTML = `<strong>${sourceText}</strong> → <span style="color:var(--accent)">${targetText}</span>`;
           return;
         }
       }

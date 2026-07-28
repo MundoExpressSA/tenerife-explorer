@@ -140,13 +140,17 @@ window.TEPages.assistant = {
       });
     }
 
-    // Suggested questions
+    // Suggested questions (only add once)
     const suggestions = ['¿Qué playas me recomiendas?', 'Busco restaurantes canarios', '¿Qué eventos hay?', 'Plan para 3 días en Tenerife'];
-    // Only add if chat is empty
     setTimeout(() => {
       const chatMsgs = document.getElementById('chatMessages');
       if (chatMsgs && chatMsgs.children.length <= 1) {
+        // Check if suggestions already exist to prevent duplicates
+        const existingSuggestions = chatMsgs.parentElement.querySelector('.suggestions-bar');
+        if (existingSuggestions) return;
+        
         const div = document.createElement('div');
+        div.className = 'suggestions-bar';
         div.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;padding:8px 16px';
         div.innerHTML = suggestions.map(s => `<button class="tag" data-suggestion="${s}">${s}</button>`).join(' ');
         chatMsgs.parentElement.querySelector('.chat-header')?.after(div);

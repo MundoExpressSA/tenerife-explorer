@@ -83,20 +83,32 @@ window.TEPages.itinerary = {
       const availRests = data.restaurants.filter(r => mealCats.includes(r.category) && !usedRests.includes(r.id));
 
       // Pick morning activity
-      const morningPlace = availPlaces.length > 0 ? availPlaces[d % availPlaces.length] : data.places[d % data.places.length];
-      if (morningPlace) usedPlaces.push(morningPlace.id);
+      const morningPlace = availPlaces.length > 0 ? availPlaces[(d - 1) % availPlaces.length] : data.places[(d - 1) % data.places.length];
+      if (morningPlace && !usedPlaces.includes(morningPlace.id)) usedPlaces.push(morningPlace.id);
 
-      // Pick afternoon activity
-      const afternoonPlace = availPlaces.filter(p => p.id !== morningPlace?.id);
-      const afternoon = afternoonPlace.length > 0 ? afternoonPlace[(d + 1) % afternoonPlace.length] : data.places[(d + 2) % data.places.length];
-      if (afternoon && !usedPlaces.includes(afternoon.id)) usedPlaces.push(afternoon.id);
+      // Pick afternoon activity (different from morning)
+      const afternoonCandidates = availPlaces.filter(p => !usedPlaces.includes(p.id));
+      const afternoon = afternoonCandidates.length > 0 
+        ? afternoonCandidates[(d - 1) % afternoonCandidates.length] 
+        : data.places.find(p => !usedPlaces.includes(p.id));
+      // If still no unique place, use a different index
+      const finalAfternoon = afternoon || data.places[(d + 1) % data.places.length];
+      if (finalAfternoon && !usedPlaces.includes(finalAfternoon.id)) usedPlaces.push(finalAfternoon.id);
 
-      // Pick restaurants
-      const lunch = availRests.length > 0 ? availRests[d % availRests.length] : data.restaurants[d % data.restaurants.length];
-      if (lunch && !usedRests.includes(lunch.id)) usedRests.push(lunch.id);
-      const dinner = availRests.filter(r => r.id !== lunch?.id);
-      const dinnerRest = dinner.length > 0 ? dinner[(d + 1) % dinner.length] : data.restaurants[(d + 2) % data.restaurants.length];
-      if (dinnerRest && !usedRests.includes(dinnerRest.id)) usedRests.push(dinnerRest.id);
+      // Pick restaurants (ensure lunch and dinner are different)
+      const lunchCandidates = availRests.filter(r => !usedRests.includes(r.id));
+      const lunch = lunchCandidates.length > 0 
+        ? lunchCandidates[(d - 1) % lunchCandidates.length] 
+        : data.restaurants.find(r => !usedRests.includes(r.id));
+      const finalLunch = lunch || data.restaurants[(d - 1) % data.restaurants.length];
+      if (finalLunch && !usedRests.includes(finalLunch.id)) usedRests.push(finalLunch.id);
+      
+      const dinnerCandidates = availRests.filter(r => !usedRests.includes(r.id));
+      const dinnerRest = dinnerCandidates.length > 0 
+        ? dinnerCandidates[(d) % dinnerCandidates.length] 
+        : data.restaurants.find(r => !usedRests.includes(r.id));
+      const finalDinner = dinnerRest || data.restaurants[(d) % data.restaurants.length];
+      if (finalDinner && !usedRests.includes(finalDinner.id)) usedRests.push(finalDinner.id);
 
       html += `
         <div class="itinerary-day">

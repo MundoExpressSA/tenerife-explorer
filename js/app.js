@@ -152,7 +152,7 @@
   document.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
       e.preventDefault();
-      const input = document.querySelector('.input:not([type="hidden"])');
+      const input = document.querySelector('input[type="text"].input, input[type="search"].input, input:not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]):not([type="file"])');
       if (input) input.focus();
     }
   });

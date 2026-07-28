@@ -815,6 +815,7 @@ textarea.input { min-height: 100px; resize: vertical; }
 }
 
 .modal-content {
+  position: relative;
   background: linear-gradient(180deg, rgba(16,28,48,0.98), rgba(12,22,40,0.98));
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
